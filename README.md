@@ -57,16 +57,6 @@ pytest tests/ -v
 ```bash
 pytest tests/ -v --browser=firefox
 ```
-
-### Запуск конкретного файла / теста
-```bash
-# Один файл
-pytest tests/test_order_feed.py -v
-
-# Один тест
-pytest tests/test_order_feed.py::TestOrderFeed::test_click_order_opens_details -v
-```
-
 ### Allure-отчёт
 ```bash
 pytest tests/ -v --alluredir=allure-results
@@ -85,8 +75,4 @@ allure serve allure-results
 ## Note
 
 - Тестовый пользователь создаётся через API перед тестом и удаляется после.
-- Авторизация в браузере выполняется через UI-логин (страница `/login`).
 - Кроссбраузерность: поддержка Chrome и Firefox через `--browser` параметр.
-- Drag-and-drop ингредиентов реализован через JavaScript для совместимости с react-dnd.
-- Явные ожидания (`WebDriverWait`) вместо `time.sleep` во всех тестах и page-объектах.
-- HTTP-запросы к API используют `requests.Session` с автоматическими повторами при ошибках соединения.
