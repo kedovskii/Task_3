@@ -1,6 +1,12 @@
 # URL приложения
 BASE_URL = "https://stellarburgers.education-services.ru"
 
+# URL пути (для проверки в тестах)
+ORDER_HISTORY_PATH = "/account/order-history"
+LOGIN_PATH = "/login"
+FORGOT_PASSWORD_PATH = "/forgot-password"
+RESET_PASSWORD_PATH = "/reset-password"
+
 # Страницы
 LOGIN_PAGE = f"{BASE_URL}/login"
 FORGOT_PASSWORD_PAGE = f"{BASE_URL}/forgot-password"

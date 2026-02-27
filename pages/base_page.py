@@ -1,4 +1,4 @@
-from selenium.common.exceptions import ElementClickInterceptedException
+from selenium.common.exceptions import ElementClickInterceptedException, TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -25,6 +25,18 @@ class BasePage:
         """Найти элемент с ожиданием."""
         return self.wait.until(EC.presence_of_element_located(locator))
 
+    def find_all_elements(self, locator):
+        """Найти все элементы с ожиданием."""
+        return self.wait.until(EC.presence_of_all_elements_located(locator))
+
+    def wait_until(self, condition):
+        """Дождаться выполнения условия."""
+        return self.wait.until(condition)
+
+    def wait_for_text_in_element(self, locator, text):
+        """Дождаться появления текста в элементе."""
+        return self.wait.until(EC.text_to_be_present_in_element(locator, text))
+
     def click_element(self, locator):
         """Дождаться кликабельности и кликнуть."""
         element = self.wait.until(EC.element_to_be_clickable(locator))
@@ -48,6 +60,14 @@ class BasePage:
         """Дождаться, пока URL будет содержать указанную подстроку."""
         self.wait.until(EC.url_contains(url_part))
 
+    def url_contains(self, url_part):
+        """Проверить, содержит ли текущий URL указанную подстроку."""
+        return url_part in self.driver.current_url
+
+    def refresh(self):
+        """Обновить текущую страницу."""
+        self.driver.refresh()
+
     def wait_for_visibility(self, locator):
         """Дождаться видимости элемента."""
         return self.wait.until(EC.visibility_of_element_located(locator))
@@ -61,7 +81,7 @@ class BasePage:
         try:
             self.wait.until(EC.presence_of_element_located(locator))
             return True
-        except Exception:
+        except TimeoutException:
             return False
 
     def scroll_to_element(self, locator):

@@ -62,7 +62,7 @@ class TestOrderFeed:
         order_api.create_order(order_data, token=create_user["token"])
 
         # Обновляем страницу и проверяем счётчик
-        logged_in_driver.refresh()
+        feed_page.refresh()
         feed_page.wait_for_load()
         feed_page.wait_for_counter_change(total_before, counter_type="total")
         total_after = feed_page.get_total_counter()
@@ -82,7 +82,7 @@ class TestOrderFeed:
         order_api.create_order(order_data, token=create_user["token"])
 
         # Обновляем страницу и проверяем счётчик
-        logged_in_driver.refresh()
+        feed_page.refresh()
         feed_page.wait_for_load()
         feed_page.wait_for_counter_change(today_before, counter_type="today")
         today_after = feed_page.get_today_counter()

@@ -2,6 +2,7 @@ import allure
 
 from pages.main_page import MainPage
 from pages.profile_page import ProfilePage
+from constants import ORDER_HISTORY_PATH, LOGIN_PATH
 
 
 @allure.feature("Личный кабинет")
@@ -27,9 +28,9 @@ class TestPersonalAccount:
         profile_page = ProfilePage(logged_in_driver)
         profile_page.wait_for_load()
         profile_page.click_order_history()
-        profile_page.wait_for_url_contains("order-history")
+        profile_page.wait_for_url_contains(ORDER_HISTORY_PATH)
 
-        assert "order-history" in logged_in_driver.current_url
+        assert profile_page.url_contains(ORDER_HISTORY_PATH)
 
     @allure.title("Выход из аккаунта")
     def test_logout(self, logged_in_driver):
@@ -42,4 +43,4 @@ class TestPersonalAccount:
         profile_page.click_logout()
         profile_page.wait_for_logout()
 
-        assert "login" in logged_in_driver.current_url
+        assert profile_page.url_contains(LOGIN_PATH)

@@ -1,9 +1,8 @@
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 
 from pages.base_page import BasePage
 from locators.main_page_locators import MainPageLocators
-from constants import BASE_URL, DEFAULT_WAIT
+from constants import BASE_URL
 
 
 class MainPage(BasePage):
@@ -38,14 +37,12 @@ class MainPage(BasePage):
         try:
             self.wait_for_invisibility(MainPageLocators.INGREDIENT_DETAILS_HEADING)
             return True
-        except Exception:
+        except TimeoutException:
             return False
 
     def wait_for_counter_update(self):
         """Дождаться обновления каунтера ингредиента после добавления."""
-        WebDriverWait(self.driver, DEFAULT_WAIT).until(
-            EC.text_to_be_present_in_element(MainPageLocators.INGREDIENT_COUNTER, "2")
-        )
+        self.wait_for_text_in_element(MainPageLocators.INGREDIENT_COUNTER, "2")
 
     def get_ingredient_counter(self):
         """Получить значение счётчика первого ингредиента."""
@@ -75,7 +72,7 @@ class MainPage(BasePage):
         """Получить номер оформленного заказа."""
         self.wait_for_order_modal()
         # Ожидание, пока номер заказа загрузится (не будет «9999»)
-        WebDriverWait(self.driver, DEFAULT_WAIT).until(
+        self.wait_until(
             lambda d: self.get_text(MainPageLocators.ORDER_NUMBER) not in ("", "9999")
         )
         return self.get_text(MainPageLocators.ORDER_NUMBER)
